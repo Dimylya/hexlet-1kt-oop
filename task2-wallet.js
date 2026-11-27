@@ -17,7 +17,28 @@
 'use strict';
 
 class Wallet {
-  // ваш код здесь
+  #money = 0;
+
+  constructor(owner){
+    this.owner = owner;
+  }
+
+  get money(){
+    return this.#money
+  }
+  add(count){
+    if (count < 0) throw new Error('Сумма должна быть положительной')  
+    this.#money += count;
+    return this.#money
+  }
+  spend(count){
+    if (this.#money < count) throw  new Error('Не хватает денег')
+    this.#money -= count;
+    return this.#money;
+  }
+
+
+  
 }
 
 // ===== Проверки — не меняйте код ниже =====

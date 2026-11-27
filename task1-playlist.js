@@ -18,7 +18,27 @@
 
 // ваш код здесь
 
-
+const playlist = {
+  tracks: [],
+  add(title, artist){
+    this.tracks.push({title, artist})
+  },
+  count(){
+    return this.tracks.length
+  },
+  byArtist(artist){
+    let traks = [];
+    this.tracks.forEach((value) =>{
+      if(value.artist === artist){
+        traks.push(value.title);
+      }
+    })
+    return traks;
+  },
+  clear(){
+    this.tracks = [];
+  }
+}
 
 // ===== Проверки — не меняйте код ниже =====
 const show = v => JSON.stringify(v, (k, x) => (x === undefined ? 'undefined' : x));
